@@ -1,0 +1,67 @@
+# iOS App Engineering Governance Skill
+
+A Codex skill for iOS app engineering governance, release risk review, SwiftUI performance triage, and public handoff checks.
+
+This skill helps Codex reason about lifecycle risks before changing iOS code. It is designed for Swift, SwiftUI, Clean Architecture, MVVM, Xcode build settings, TestFlight/App Store release review, StoreKit, analytics, privacy, local storage, simulator validation, and open-source/public handoff workflows.
+
+## What It Covers
+
+- iOS project bootstrap and `AGENTS.md` project facts
+- Clean Architecture, MVVM, Swift type boundaries, protocols, and persistence models
+- SwiftUI component governance, navigation performance, AttributeGraph triage, large view boundaries, `AnyView`, and type erasure
+- iOS version compatibility adapters and simulator runtime validation strategy
+- StoreKit, backend API, analytics, push notifications, cloud identity, privacy, and release gates
+- TestFlight/App Store release review and public/open-source cleanup checks
+
+## Install
+
+Clone this repository and copy the skill folder into your Codex skills directory:
+
+```bash
+git clone git@github.com:hachinekooo/ios-app-engineering-governance.git
+mkdir -p ~/.codex/skills
+cp -R ios-app-engineering-governance/ios-app-engineering-governance ~/.codex/skills/
+```
+
+Restart Codex or reload skills if your environment requires it.
+
+## Usage
+
+Ask Codex to use the skill when reviewing or changing an iOS project:
+
+```text
+Use $ios-app-engineering-governance to review this iOS app before release.
+```
+
+```text
+Use $ios-app-engineering-governance to check SwiftUI navigation performance and simulator validation risk.
+```
+
+```text
+Use $ios-app-engineering-governance to prepare this iOS repository for public handoff.
+```
+
+## Skill Layout
+
+```text
+ios-app-engineering-governance/
+├── SKILL.md
+├── agents/openai.yaml
+└── references/*.md
+```
+
+`SKILL.md` stays concise and routes Codex to focused reference files only when needed. The references are intentionally topic-sized, so agents can load the minimum context required for a task.
+
+## Public Safety
+
+The skill is written as reusable governance guidance. It should not contain private endpoints, tokens, project IDs, internal repository names, App Store Connect private details, or one-off project incident notes.
+
+Before publishing a fork or modified copy, scan for private terms and secrets:
+
+```bash
+rg -n "token|secret|password|private key|endpoint|project ID|App Store Connect|internal repo" .
+```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

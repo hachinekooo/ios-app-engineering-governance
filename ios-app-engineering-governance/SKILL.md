@@ -1,0 +1,120 @@
+---
+name: ios-app-engineering-governance
+description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 iOS 项目的新项目启动、AGENTS.md 约束、prelaunch clean implementation、能力接入、功能开发、工程重构、Swift/Clean Architecture 质量检查、版本兼容适配、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 Xcode build settings、bundle ID、signing、TestFlight、App Store Connect、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy manifest、secrets、开源/公开边界、release validation 或 git policy 时使用。不要假设每个 iOS 项目都有后端、analytics、IAP、push 或开源要求；先识别 phase、capability 和 governance scope，再按需读取 references。
+---
+
+# iOS App Engineering Governance
+
+这是一个面向 iOS 项目的工程治理 skill。它不只是“上线前风险检查官”，也覆盖新项目约束、Agent 协作方式、Swift 工程质量、Clean Architecture 边界、版本兼容适配、发布验证和公开边界。
+
+核心原则：**先判断阶段，再判断能力和治理范围，再按需读取 reference**。不要把所有检查都塞进上下文。
+
+## 工作流
+
+1. 判断当前阶段：
+   - `new-project`：新项目启动、早期架构、第一版工程约束。
+   - `new-capability`：接入 StoreKit、后端 API、analytics、push、remote config、cloud identity、公开分发等高风险能力。
+   - `feature-review`：功能改动影响配置、身份、隐私、付费、API、analytics、发布行为或文档。
+   - `release-review`：TestFlight、App Store、archive、build number、App Store Connect、release notes、最终验证。
+   - `public-handoff`：开源、SDK 发布、公开 README、客户交付、demo repo、外部共享。
+   - `incident-follow-up`：hotfix、线上问题、环境串用、secret 泄露、analytics/session 污染、rollback。
+2. 判断项目能力，不要默认存在：
+   - 是否有后端/API/remote config？
+   - 是否有 StoreKit/IAP/subscription？
+   - 是否有 analytics/crash reporting/event queue？
+   - 是否有 push/APNs/notification？
+   - 是否有 cloud identity/session/token/entitlement snapshot？
+   - 是否涉及 public/open-source/source-available 边界？
+3. 判断治理范围：
+   - release risk：发布、App Store、环境、secrets、验证。
+   - engineering practice：架构、Swift 质量、测试、并发、版本兼容、长期可维护性。
+   - project bootstrap：AGENTS.md、项目事实、prelaunch 策略、可见性边界。
+4. 判断项目可见性（visibility）：
+   - `open-source`
+   - `closed-source`
+   - `mixed`
+   - `public-demo`
+   - `unknown`
+5. 只读取匹配当前阶段、能力和治理范围的 reference。
+6. 如果关键项目事实不明确，并且会影响判断，先问一个简短问题，或建议补一条最小 `AGENTS.md` 约束；项目事实放项目自己的 `AGENTS.md` 或私有文档，不写进通用 skill。
+7. 输出 findings（发现的问题）时按风险分级，并写明最小验证方式。
+
+## Reference 路由
+
+- 新项目启动：读 `references/phase-new-project.md`。
+- 项目事实/AGENTS 约束缺失：读 `references/project-facts-and-agents.md`。
+- 需要创建或修订项目根 `AGENTS.md`：读 `references/agents-template-ios.md`。
+- 未正式上线前清理兼容/过渡口径：读 `references/prelaunch-clean-implementation.md`。
+- 新功能需要多步 Agent 接力：读 `references/agent-feature-workflow.md`。
+- 创建、移动或整理项目文档：读 `references/agent-documentation-hygiene.md`。
+- Swift 基础代码质量检查：读 `references/swift-code-quality-baseline.md`。
+- Swift 类型、Protocol、Persistence 显式边界：读 `references/swift-type-protocol-persistence-boundaries.md`。
+- Clean Architecture / MVVM 边界检查：读 `references/clean-architecture-boundaries.md`。
+- SwiftUI 组件治理、设计系统和交互一致性：读 `references/swiftui-component-governance.md`。
+- SwiftUI 导航 push、Tab 切换、AttributeGraph、跨系统卡死/内存上涨：读 `references/swiftui-navigation-performance-triage.md`。
+- SwiftUI 大型 View、泛型树、`AnyView`、类型擦除、AttributeGraph metadata scan：读 `references/swiftui-type-erasure-and-large-view-boundaries.md`。
+- 新能力接入：读 `references/phase-new-capability.md`，再读对应 capability reference。
+- 发布前检查：读 `references/phase-release-review.md`，再读对应 capability reference。
+- iOS 分发环境识别：读 `references/ios-distribution-environment.md`。
+- iOS 版本兼容/API 适配层：读 `references/ios-version-compatibility-adapters.md`。
+- iOS Simulator runtime、destination 和多系统验证矩阵：读 `references/simulator-runtime-validation-matrix.md`。
+- 长期可回放渲染/特效治理：读 `references/long-lived-rendering-effects-governance.md`。
+- 多 target/extension/PrivacyInfo：读 `references/ios-targets-extensions-privacy.md`。
+- 本地数据/数据库/文件迁移：读 `references/local-data-storage-migration.md`。
+- Swift 并发/生命周期风险：读 `references/swift-concurrency-lifecycle-pitfalls.md`。
+- Swift 测试隔离/Mock 规则：读 `references/swift-test-isolation.md`。
+- 后端/API/remote config：读 `references/capability-backend-api.md`。
+- StoreKit/IAP/subscription：读 `references/capability-storekit-iap.md`。
+- App Store Connect/审核/合规：读 `references/capability-app-store-review.md`。
+- Debug 工具/release gate：读 `references/debug-and-release-gates.md`。
+- Analytics/privacy/crash/logs：读 `references/capability-analytics-privacy.md`。
+- Push/APNs：读 `references/capability-push-notifications.md`。
+- Cloud identity/session/token/entitlement：读 `references/capability-cloud-identity-session.md`。
+- 开源/公开交付/项目可见性：先读 `references/project-visibility-and-boundary.md`；只有确实相关时再读 `references/public-release-and-secrets.md`。
+- 任何影响发布的改动：读 `references/validation-and-git.md`。
+
+## 输出格式
+
+使用这个紧凑格式：
+
+```text
+Scope:
+- Phase:
+- Governance scope:
+- Capabilities detected:
+- Visibility:
+- References loaded:
+- Files inspected:
+
+Findings:
+- [Blocker] ...
+- [Warning] ...
+- [Needs decision] ...
+- [Verified] ...
+
+Required fixes:
+- ...
+
+Minimum validation:
+- ...
+
+Explicitly not accepted:
+- ...
+```
+
+## 硬规则
+
+- 不要假设项目一定有后端、analytics、IAP、push、remote config 或开源发布。
+- 不要把闭源项目当成开源项目做 public cleanup，除非用户明确要求。
+- 不要因为项目闭源就跳过 secrets 检查。
+- 不允许 test/staging/debug 配置缺失时 fallback（回退）到 production。
+- 不要只用 `#if DEBUG` 判断全部环境；TestFlight 与 App Store 需要独立 distribution environment 识别。
+- 不允许仅凭本地 StoreKit 成功就认定云端权益成立。
+- 不允许把 Debug 便利状态、mock 状态或本地 `.storekit` 状态当成 TestFlight/App Store 事实。
+- 不要只检查主 app target；widget、extension、package resource、PrivacyInfo、entitlements 也要按发布包一起检查。
+- 不允许无限期保留旧 endpoint、旧 token 行为或临时兼容逻辑；除非有明确迁移和下线日期。
+- 未正式上线前，优先采用最佳实践和原地重构，不为了旧实现保留兼容口径；但仍必须遵守目标 iOS 版本兼容要求。
+- 新旧系统 API 差异应收敛到版本兼容适配层，不要在业务 View/Service 到处散写 `#available`。
+- release-critical 改动必须检查 async、Timer、Task 生命周期、测试隔离和依赖注入风险。
+- 新功能不要直接让 Agent 写完整实现；复杂功能先定边界和骨架，再实施，再补测试。
+- 不要把真实域名、token、数据库名、project ID、服务器路径、内部 repo 名写进通用 skill。
