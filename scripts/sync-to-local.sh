@@ -4,7 +4,8 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 skill_name="ios-app-engineering-governance"
 source_dir="${repo_root}/${skill_name}"
-target_dir="${HOME}/.codex/skills/${skill_name}"
+codex_home="${CODEX_HOME:-${HOME}/.codex}"
+target_dir="${codex_home}/skills/${skill_name}"
 
 if [[ ! -f "${source_dir}/SKILL.md" ]]; then
   echo "Missing skill source: ${source_dir}/SKILL.md" >&2

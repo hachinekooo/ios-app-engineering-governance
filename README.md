@@ -31,6 +31,8 @@ You can also use the bundled sync script:
 ./scripts/sync-to-local.sh
 ```
 
+The sync scripts use `${CODEX_HOME:-$HOME/.codex}` as the Codex home directory. They are POSIX shell scripts for macOS, Linux, WSL, or Git Bash. Native Windows PowerShell users can use WSL/Git Bash, or manually copy the skill folder into `%USERPROFILE%\.codex\skills\ios-app-engineering-governance`.
+
 ## Usage
 
 Ask Codex to use the skill when reviewing or changing an iOS project:
@@ -60,17 +62,23 @@ ios-app-engineering-governance/
 
 ## Maintenance Workflow
 
-Treat this repository as the source of truth. Make durable edits in `ios-app-engineering-governance/`, commit them, and then sync the skill into your local Codex runtime:
+Treat this repository as the long-term source of truth. If you edit the skill in this repository first, sync it into your local Codex runtime:
 
 ```bash
 ./scripts/sync-to-local.sh
 ```
 
-If you make an emergency edit directly under `~/.codex/skills/ios-app-engineering-governance`, pull it back into the repository before committing:
+If Codex edits the runtime copy first, pull it back into this repository before committing and pushing:
 
 ```bash
 ./scripts/sync-from-local.sh
+git status
+git add .
+git commit -m "Update skill"
+git push
 ```
+
+See [AGENTS.md](AGENTS.md) for the full maintenance policy.
 
 ## Public Safety
 
