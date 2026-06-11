@@ -25,6 +25,12 @@ cp -R ios-app-engineering-governance/ios-app-engineering-governance ~/.codex/ski
 
 Restart Codex or reload skills if your environment requires it.
 
+You can also use the bundled sync script:
+
+```bash
+./scripts/sync-to-local.sh
+```
+
 ## Usage
 
 Ask Codex to use the skill when reviewing or changing an iOS project:
@@ -51,6 +57,20 @@ ios-app-engineering-governance/
 ```
 
 `SKILL.md` stays concise and routes Codex to focused reference files only when needed. The references are intentionally topic-sized, so agents can load the minimum context required for a task.
+
+## Maintenance Workflow
+
+Treat this repository as the source of truth. Make durable edits in `ios-app-engineering-governance/`, commit them, and then sync the skill into your local Codex runtime:
+
+```bash
+./scripts/sync-to-local.sh
+```
+
+If you make an emergency edit directly under `~/.codex/skills/ios-app-engineering-governance`, pull it back into the repository before committing:
+
+```bash
+./scripts/sync-from-local.sh
+```
 
 ## Public Safety
 
