@@ -2,6 +2,8 @@
 
 A Codex skill for iOS app engineering governance, release risk review, SwiftUI performance triage, and public handoff checks.
 
+[中文说明](README.zh-CN.md)
+
 This skill helps Codex reason about lifecycle risks before changing iOS code. It is designed for Swift, SwiftUI, Clean Architecture, MVVM, Xcode build settings, TestFlight/App Store release review, StoreKit, analytics, privacy, local storage, simulator validation, and open-source/public handoff workflows.
 
 ## What It Covers
@@ -98,28 +100,5 @@ MIT License. See [LICENSE](LICENSE).
 
 If this skill helps your iOS engineering workflow, you can support its maintenance.
 
-### International
-
 - PayPal: [paypal.me/hachinekooo](https://paypal.me/hachinekooo)
 - Email: [hachineko@yeah.net](mailto:hachineko@yeah.net)
-
-### Mainland China
-
-You can support via WeChat Pay or Alipay. You can also scan the WeChat QR code for direct contact.
-
-<table>
-  <tr>
-    <td align="center">
-      <img src="img/wechat-pay.jpg" width="220" alt="WeChat Pay QR code"><br>
-      WeChat Pay
-    </td>
-    <td align="center">
-      <img src="img/alipay.jpg" width="220" alt="Alipay QR code"><br>
-      Alipay
-    </td>
-    <td align="center">
-      <img src="img/wechat-qr.jpg" width="220" alt="WeChat contact QR code"><br>
-      WeChat Contact
-    </td>
-  </tr>
-</table>
