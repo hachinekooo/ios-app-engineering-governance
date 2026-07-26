@@ -1,6 +1,6 @@
 ---
 name: ios-app-engineering-governance
-description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 iOS 项目的新项目启动、AGENTS.md 约束、prelaunch clean implementation、能力接入、功能开发、工程重构、Swift/Clean Architecture 质量检查、版本兼容适配、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 Xcode build settings、bundle ID、signing、TestFlight、App Store Connect、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy manifest、secrets、开源/公开边界、release validation 或 git policy 时使用。不要假设每个 iOS 项目都有后端、analytics、IAP、push 或开源要求；先识别 phase、capability 和 governance scope，再按需读取 references。
+description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 Swift/SwiftUI 架构与性能、SwiftUI/UIKit 画布手势、hit-testing、键盘焦点、跨 iOS 版本事件传递、新项目启动、能力接入、功能开发、工程重构、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 Xcode 配置、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy、secrets、release validation 或 git policy 时使用。不要假设每个项目都有全部能力；先识别 phase、capability 和 governance scope，再按需读取 references。
 ---
 
 # iOS App Engineering Governance
@@ -51,6 +51,8 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 - Swift 类型、Protocol、Persistence 显式边界：读 `references/swift-type-protocol-persistence-boundaries.md`。
 - Clean Architecture / MVVM 边界检查：读 `references/clean-architecture-boundaries.md`。
 - SwiftUI 组件治理、设计系统和交互一致性：读 `references/swiftui-component-governance.md`。
+- 图片、贴纸、视频或其他画布元素的移动/缩放/旋转、选中态、手势竞争和交互性能：读 `references/canvas-transform-gesture-governance.md`。
+- SwiftUI/UIKit 混合层级的点击穿透、hit-testing、Responder Chain、键盘焦点或跨系统事件差异：读 `references/swiftui-uikit-hit-testing-and-focus.md`。
 - SwiftUI 导航 push、Tab 切换、AttributeGraph、跨系统卡死/内存上涨：读 `references/swiftui-navigation-performance-triage.md`。
 - SwiftUI 大型 View、泛型树、`AnyView`、类型擦除、AttributeGraph metadata scan：读 `references/swiftui-type-erasure-and-large-view-boundaries.md`。
 - 新能力接入：读 `references/phase-new-capability.md`，再读对应 capability reference。
@@ -115,6 +117,8 @@ Explicitly not accepted:
 - 不允许无限期保留旧 endpoint、旧 token 行为或临时兼容逻辑；除非有明确迁移和下线日期。
 - 未正式上线前，优先采用最佳实践和原地重构，不为了旧实现保留兼容口径；但仍必须遵守目标 iOS 版本兼容要求。
 - 新旧系统 API 差异应收敛到版本兼容适配层，不要在业务 View/Service 到处散写 `#available`。
+- 复杂画布手势必须有唯一的 recognizer/session owner；不得让元素内、元素外或不同业务页面各自复制变换状态机。
+- release-critical 的点击、文本输入和画布交互改动必须用真实命中/焦点断言验证，并覆盖最低与最新可用支持系统。
 - release-critical 改动必须检查 async、Timer、Task 生命周期、测试隔离和依赖注入风险。
 - 新功能不要直接让 Agent 写完整实现；复杂功能先定边界和骨架，再实施，再补测试。
 - 不要把真实域名、token、数据库名、project ID、服务器路径、内部 repo 名写进通用 skill。

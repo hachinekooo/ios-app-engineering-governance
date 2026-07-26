@@ -11,6 +11,7 @@
 - iOS 项目启动、`AGENTS.md` 项目事实、工程约束
 - Clean Architecture、MVVM、Swift 类型边界、Protocol、Persistence 模型
 - SwiftUI 组件治理、导航性能排查、AttributeGraph、大型 View、`AnyView`、类型擦除
+- 画布元素变换手势、识别器协调、命中测试、响应链和跨 iOS 版本文本输入焦点
 - iOS 版本兼容适配层、Simulator runtime 验证策略
 - StoreKit、后端 API、analytics、push、cloud identity、privacy、release gate
 - TestFlight / App Store 发布前检查

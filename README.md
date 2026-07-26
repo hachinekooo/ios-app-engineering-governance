@@ -11,6 +11,7 @@ This skill helps Codex reason about lifecycle risks before changing iOS code. It
 - iOS project bootstrap and `AGENTS.md` project facts
 - Clean Architecture, MVVM, Swift type boundaries, protocols, and persistence models
 - SwiftUI component governance, navigation performance, AttributeGraph triage, large view boundaries, `AnyView`, and type erasure
+- Canvas transform gestures, recognizer coordination, hit-testing, responder-chain behavior, and text-input focus across iOS versions
 - iOS version compatibility adapters and simulator runtime validation strategy
 - StoreKit, backend API, analytics, push notifications, cloud identity, privacy, and release gates
 - TestFlight/App Store release review and public/open-source cleanup checks
