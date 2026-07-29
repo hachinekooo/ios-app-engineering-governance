@@ -1,6 +1,6 @@
 ---
 name: ios-app-engineering-governance
-description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 Swift/SwiftUI 架构与性能、SwiftUI/UIKit 画布手势、hit-testing、键盘焦点、跨 iOS 版本事件传递、新项目启动、能力接入、功能开发、工程重构、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 Xcode 配置、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy、secrets、release validation 或 git policy 时使用。不要假设每个项目都有全部能力；先识别 phase、capability 和 governance scope，再按需读取 references。
+description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 Swift/SwiftUI 架构与性能、测试工程化/TDD/Test Plan、XCUITest、SwiftUI/UIKit 画布手势、hit-testing、键盘焦点、跨 iOS 版本事件传递、新项目启动、能力接入、功能开发、工程重构、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 Xcode 配置、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy、secrets、release validation 或 git policy 时使用。不要假设每个项目都有全部能力；先识别 phase、capability 和 governance scope，再按需读取 references。
 ---
 
 # iOS App Engineering Governance
@@ -65,6 +65,7 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 - 本地数据/数据库/文件迁移：读 `references/local-data-storage-migration.md`。
 - Swift 并发/生命周期风险：读 `references/swift-concurrency-lifecycle-pitfalls.md`。
 - Swift 测试隔离/Mock 规则：读 `references/swift-test-isolation.md`。
+- 测试工程分层、risk-based TDD、Test Plan、release-critical 矩阵或 UI 自动化：读 `references/release-critical-interaction-testing.md`；若涉及点击、焦点或手势，再同时读取对应交互 reference。
 - 后端/API/remote config：读 `references/capability-backend-api.md`。
 - StoreKit/IAP/subscription：读 `references/capability-storekit-iap.md`。
 - App Store Connect/审核/合规：读 `references/capability-app-store-review.md`。
@@ -119,6 +120,7 @@ Explicitly not accepted:
 - 新旧系统 API 差异应收敛到版本兼容适配层，不要在业务 View/Service 到处散写 `#available`。
 - 复杂画布手势必须有唯一的 recognizer/session owner；不得让元素内、元素外或不同业务页面各自复制变换状态机。
 - release-critical 的点击、文本输入和画布交互改动必须用真实命中/焦点断言验证，并覆盖最低与最新可用支持系统。
+- release-critical 用户交互不能只靠 source guard、直接 responder 调用或手工触发 recognizer 证明；跨进程风险必须有真实 XCUITest 事件链，手感和逐帧性能仍由目标真机补充。
 - release-critical 改动必须检查 async、Timer、Task 生命周期、测试隔离和依赖注入风险。
 - 新功能不要直接让 Agent 写完整实现；复杂功能先定边界和骨架，再实施，再补测试。
 - 不要把真实域名、token、数据库名、project ID、服务器路径、内部 repo 名写进通用 skill。
