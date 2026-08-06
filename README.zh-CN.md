@@ -2,7 +2,7 @@
 
 [English README](README.md)
 
-这是一个面向 Codex 的 iOS 工程治理 skill，用于辅助检查 iOS 项目的工程质量、发布风险、SwiftUI 性能问题、隐私边界、能力接入和公开交付风险。
+这是一个面向 Codex 的 iOS 工程治理 skill，用于辅助检查 iOS 项目的工程质量、用户可见文案与反馈、发布风险、SwiftUI 性能问题、隐私边界、能力接入和公开交付风险。
 
 它不是某个具体 App 的项目文档，而是一组可复用的 Agent 工作规则和 reference。Codex 会先读取 `SKILL.md`，再按任务需要加载对应 reference，避免一次性把所有上下文塞满。
 
@@ -11,6 +11,7 @@
 - iOS 项目启动、`AGENTS.md` 项目事实、工程约束
 - Clean Architecture、MVVM、Swift 类型边界、Protocol、Persistence 模型
 - SwiftUI 组件治理、导航性能排查、AttributeGraph、大型 View、`AnyView`、类型擦除
+- 用户可见文案、Toast/Alert/Sheet、错误恢复、本地化与辅助功能表达
 - 画布元素变换手势、识别器协调、命中测试、响应链和跨 iOS 版本文本输入焦点
 - 基于风险的 TDD、测试分层、Swift Testing 标签、共享 Test Plan、XCUITest 冒烟和发布关键交互矩阵
 - iOS 版本兼容适配层、Simulator runtime 验证策略

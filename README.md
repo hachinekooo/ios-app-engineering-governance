@@ -1,6 +1,6 @@
 # iOS App Engineering Governance Skill
 
-A Codex skill for iOS app engineering governance, release risk review, SwiftUI performance triage, and public handoff checks.
+A Codex skill for iOS app engineering governance, user-facing copy and feedback, release risk review, SwiftUI performance triage, and public handoff checks.
 
 [中文说明](README.zh-CN.md)
 
@@ -11,6 +11,7 @@ This skill helps Codex reason about lifecycle risks before changing iOS code. It
 - iOS project bootstrap and `AGENTS.md` project facts
 - Clean Architecture, MVVM, Swift type boundaries, protocols, and persistence models
 - SwiftUI component governance, navigation performance, AttributeGraph triage, large view boundaries, `AnyView`, and type erasure
+- User-facing copy, Toast/Alert/Sheet feedback, error recovery, localization, and accessibility language
 - Canvas transform gestures, recognizer coordination, hit-testing, responder-chain behavior, and text-input focus across iOS versions
 - Risk-based TDD, test layering, Swift Testing tags, shared Test Plans, XCUITest smoke tests, and release-critical interaction matrices
 - iOS version compatibility adapters and simulator runtime validation strategy
