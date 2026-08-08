@@ -11,7 +11,7 @@
 - iOS 项目启动、`AGENTS.md` 项目事实、工程约束
 - Clean Architecture、MVVM、Swift 类型边界、Protocol、Persistence 模型
 - SwiftUI 组件治理、导航性能排查、AttributeGraph、大型 View、`AnyView`、类型擦除
-- 用户可见文案、Toast/Alert/Sheet、错误恢复、本地化与辅助功能表达
+- 用户可见文案、本地化/国际化、Locale/格式化边界、时间与时区语义、错误恢复和辅助功能表达
 - 画布元素变换手势、识别器协调、命中测试、响应链和跨 iOS 版本文本输入焦点
 - 基于风险的 TDD、测试分层、Swift Testing 标签、共享 Test Plan、XCUITest 冒烟和发布关键交互矩阵
 - iOS 版本兼容适配层、Simulator runtime 验证策略

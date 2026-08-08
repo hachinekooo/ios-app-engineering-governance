@@ -1,6 +1,6 @@
 ---
 name: ios-app-engineering-governance
-description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 Swift/SwiftUI 架构与性能、用户可见文案与反馈、本地化、测试工程化/TDD/Test Plan、XCUITest、SwiftUI/UIKit 画布手势、hit-testing、键盘焦点、跨 iOS 版本事件传递、新项目启动、能力接入、功能开发、工程重构、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 HIG、Toast/Alert/Sheet、错误恢复、Xcode 配置、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy、secrets、release validation 或 git policy 时使用。不要假设每个项目都有全部能力；先识别 phase、capability 和 governance scope，再按需读取 references。
+description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 Swift/SwiftUI 架构与性能、用户可见文案与反馈、本地化/国际化、Locale/Calendar/TimeZone 与数字日期格式化、测试工程化/TDD/Test Plan、XCUITest、SwiftUI/UIKit 画布手势、hit-testing、键盘焦点、跨 iOS 版本事件传递、新项目启动、能力接入、功能开发、工程重构、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 HIG、Toast/Alert/Sheet、错误恢复、Xcode 配置、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy、secrets、release validation 或 git policy 时使用。不要假设每个项目都有全部能力；先识别 phase、capability 和 governance scope，再按需读取 references。
 ---
 
 # iOS App Engineering Governance
@@ -28,7 +28,7 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 3. 判断治理范围：
    - release risk：发布、App Store、环境、secrets、验证。
    - engineering practice：架构、Swift 质量、测试、并发、版本兼容、长期可维护性。
-   - experience communication：用户可见文案、操作反馈、错误恢复、本地化与辅助功能表达。
+   - experience communication：用户可见文案、操作反馈、错误恢复、本地化/国际化、时间语义与辅助功能表达。
    - project bootstrap：AGENTS.md、项目事实、prelaunch 策略、可见性边界。
 4. 判断项目可见性（visibility）：
    - `open-source`
@@ -53,6 +53,7 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 - Clean Architecture / MVVM 边界检查：读 `references/clean-architecture-boundaries.md`。
 - SwiftUI 组件治理、设计系统和交互一致性：读 `references/swiftui-component-governance.md`。
 - App 内标题、按钮、引导、空状态、Toast/Alert/Sheet、错误恢复、付费墙、辅助功能或本地化表达：读 `references/user-facing-copy-and-feedback-governance.md`；若同时改动组件交互，再读 `references/swiftui-component-governance.md`。
+- App 语言、地区、Locale、Calendar、TimeZone、12/24 小时制、数字/货币/单位/复数、日期时间格式化或 SwiftUI Locale 注入：读 `references/localization-formatting-and-time-semantics.md`；若问题只在部分 iOS 版本出现，再同时读 `references/ios-version-compatibility-adapters.md`。
 - 图片、贴纸、视频或其他画布元素的移动/缩放/旋转、选中态、手势竞争和交互性能：读 `references/canvas-transform-gesture-governance.md`。
 - SwiftUI/UIKit 混合层级的点击穿透、hit-testing、Responder Chain、键盘焦点或跨系统事件差异：读 `references/swiftui-uikit-hit-testing-and-focus.md`。
 - SwiftUI 导航 push、Tab 切换、AttributeGraph、跨系统卡死/内存上涨：读 `references/swiftui-navigation-performance-triage.md`。
@@ -60,7 +61,7 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 - 新能力接入：读 `references/phase-new-capability.md`，再读对应 capability reference。
 - 发布前检查：读 `references/phase-release-review.md`，再读对应 capability reference。
 - iOS 分发环境识别：读 `references/ios-distribution-environment.md`。
-- iOS 版本兼容/API 适配层：读 `references/ios-version-compatibility-adapters.md`。
+- iOS 版本兼容/API 适配层，或同一 API 在不同系统 runtime 上行为不同：读 `references/ios-version-compatibility-adapters.md`；若差异涉及 Locale、Foundation/ICU、数字日期或时间，再同时读 `references/localization-formatting-and-time-semantics.md`。
 - iOS Simulator runtime、destination 和多系统验证矩阵：读 `references/simulator-runtime-validation-matrix.md`。
 - 长期可回放渲染/特效治理：读 `references/long-lived-rendering-effects-governance.md`。
 - 多 target/extension/PrivacyInfo：读 `references/ios-targets-extensions-privacy.md`。
@@ -125,5 +126,6 @@ Explicitly not accepted:
 - release-critical 用户交互不能只靠 source guard、直接 responder 调用或手工触发 recognizer 证明；跨进程风险必须有真实 XCUITest 事件链，手感和逐帧性能仍由目标真机补充。
 - release-critical 改动必须检查 async、Timer、Task 生命周期、测试隔离和依赖注入风险。
 - 用户可见提示必须对应真实控件、真实手势和实际状态结果；不得直接暴露内部模型术语或底层错误原文，并应按 Toast、Alert、Sheet 等容器的信息预算选择展示层级。
+- 不得把 App 语言、展示 Locale、格式化 Locale、Calendar、TimeZone、Storefront 或服务区域当成同一个概念相互推断；SwiftUI 展示环境与显式 formatter 必须保持职责分离。
 - 新功能不要直接让 Agent 写完整实现；复杂功能先定边界和骨架，再实施，再补测试。
 - 不要把真实域名、token、数据库名、project ID、服务器路径、内部 repo 名写进通用 skill。
