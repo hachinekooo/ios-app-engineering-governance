@@ -51,6 +51,34 @@
 - gesture bridge：UIKit 手势桥接、复杂 drag/scale/rotation session。
 - advanced editor surface：预览画布、timeline、overlay、toolbar panel。
 
+这里的 root 不只指 App、Tab 或页面根节点。条件插入的详情卡、Sheet 内容、popover、overlay、
+列表 Row 等任意 `View` 都可能在首次进入 SwiftUI 树时被 AttributeGraph 扫描；“组件很小”不能
+排除 metadata 风险。
+
+## Stored closure 专项检查
+
+只要新增或修改 SwiftUI `View` / `ObservableObject` 的 closure 存储属性，都要主动检查：
+
+- 是否为 optional closure；
+- 是否包含 `async`、`throws`、global actor 或 Swift 6 isolation 标注；
+- 参数或返回值是否包含业务 enum、泛型、existential、重型 payload；
+- 该属性是否只在某个条件分支首次出现，因此普通首屏 smoke 从未实例化它；
+- 最低支持 iOS 是否真实挂载过包含该字段的具体 View，而不是只编译或只测最新系统。
+
+代码搜索可以先用 `rg -n 'async( throws)? ->|@Sendable.*async' <Views> <ViewModels>` 找候选，
+再人工区分 stored property、initializer parameter、局部方法和普通引用对象内部字段。搜索结果为零
+不是目标；目标是让所有 SwiftUI/Observation 可反射边界都有明确所有权。
+
+优先顺序：
+
+1. 最优：View 发出同步 intent，ViewModel/Store 持有 Task、取消和结果状态。
+2. 需要保留异步返回值时：用不参与 SwiftUI/Observation 反射的具体 `final class` action/loader
+   boundary 封装 operation，View 只存这个稳定引用类型。
+3. optional 行为使用类型化 no-op/unavailable 状态，不用复杂 optional async closure 表示业务语义。
+
+不要把 closure 从一个 `View` 机械移动到另一个 `View`，也不要只套 `AnyView`。如果 operation
+已经由普通具体引用对象封装，异步业务实现仍可留在原 ViewModel/Service，不需要复制业务链路。
+
 ## 抽取顺序
 
 优先抽天然职责边界，避免机械按行数切块：
@@ -74,6 +102,8 @@
 - `AG::LayoutDescriptor`
 - `AG::Graph::update_attribute`
 - crash thread 或 register 中出现大型 domain preview type。
+- `EXC_BAD_ACCESS` / `PC = 0x0`，随后出现 `swift_getTypeByMangledNode`、
+  `AG::LayoutDescriptor` 或 stored async function type metadata accessor。
 
 处理路径：
 
@@ -81,7 +111,16 @@
 2. 找出 stack/register 中出现的第一个业务类型。
 3. 检查该类型是否出现在 root `@State`、`@StateObject`、stored closure、`body` 泛型树。
 4. 用 store/box/builder/component 收窄 root 暴露面。
-5. 在受影响 runtime 或项目支持范围内的旧 runtime 复测，不用最新 target runtime 结果替代。
+5. 搜索同一 feature 中其他 SwiftUI/ObservableObject stored closure，判断是单点还是模式性遗漏。
+6. 在受影响 runtime 或项目支持范围内的旧 runtime 复测，不用最新 target runtime 结果替代。
+
+## 最低系统回归
+
+- 对“点击后才插入”的详情卡、Sheet、overlay，测试必须真实改变条件并 mount 对应 View；只初始化
+  父 View、只测 ViewModel 或只做 source guard 都不能证明 AttributeGraph metadata 可解析。
+- 可先用 `UIHostingController` interaction integration 真实挂载和布局具体组件；若风险还包含点击命中、
+  导航或系统 presentation，再补从进程外发送真实事件的 XCUITest smoke。
+- 已确认的旧系统 crash 要按 Red → Green → Refactor 固化到最低支持 runtime 的必跑矩阵。
 
 ## 不接受
 
@@ -89,4 +128,5 @@
 - 用 `AnyView` 代替架构治理。
 - 把重型 domain payload 直接塞进 SwiftUI root `@State`。
 - 在 root View 的 stored property 中持有返回大型 domain type 的 closure。
+- 在 SwiftUI `View` / `ObservableObject` 中直接存储未经评审和最低系统挂载验证的复杂 async closure。
 - 只在最新 target runtime 验证 SwiftUI 导航、sheet、AttributeGraph 问题。

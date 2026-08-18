@@ -58,6 +58,7 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 - SwiftUI/UIKit 混合层级的点击穿透、hit-testing、Responder Chain、键盘焦点或跨系统事件差异：读 `references/swiftui-uikit-hit-testing-and-focus.md`。
 - SwiftUI 导航 push、Tab 切换、AttributeGraph、跨系统卡死/内存上涨：读 `references/swiftui-navigation-performance-triage.md`。
 - SwiftUI 大型 View、泛型树、`AnyView`、类型擦除、AttributeGraph metadata scan：读 `references/swiftui-type-erasure-and-large-view-boundaries.md`。
+- SwiftUI `View` / `ObservableObject` 新增或调整 stored closure，尤其是 optional、async、throws、复杂参数或复杂返回类型：即使任务表面只是卡片、Sheet、详情层或按钮接线，也必须读 `references/swiftui-type-erasure-and-large-view-boundaries.md`；若项目支持旧 iOS，再同时读 `references/ios-version-compatibility-adapters.md` 和 `references/release-critical-interaction-testing.md`。
 - 新能力接入：读 `references/phase-new-capability.md`，再读对应 capability reference。
 - 发布前检查：读 `references/phase-release-review.md`，再读对应 capability reference。
 - iOS 分发环境识别：读 `references/ios-distribution-environment.md`。
@@ -125,6 +126,7 @@ Explicitly not accepted:
 - release-critical 的点击、文本输入和画布交互改动必须用真实命中/焦点断言验证，并覆盖最低与最新可用支持系统。
 - release-critical 用户交互不能只靠 source guard、直接 responder 调用或手工触发 recognizer 证明；跨进程风险必须有真实 XCUITest 事件链，手感和逐帧性能仍由目标真机补充。
 - release-critical 改动必须检查 async、Timer、Task 生命周期、测试隔离和依赖注入风险。
+- 支持旧 iOS 的 SwiftUI `View` / `ObservableObject` 不得未经专项评审直接新增复杂 stored async closure；优先改为同步 intent + Store/ViewModel 状态，或由不参与 SwiftUI/Observation 反射的具体引用边界封装，并在最低支持系统真实挂载触发该条件分支。
 - 用户可见提示必须对应真实控件、真实手势和实际状态结果；不得直接暴露内部模型术语或底层错误原文，并应按 Toast、Alert、Sheet 等容器的信息预算选择展示层级。
 - 不得把 App 语言、展示 Locale、格式化 Locale、Calendar、TimeZone、Storefront 或服务区域当成同一个概念相互推断；SwiftUI 展示环境与显式 formatter 必须保持职责分离。
 - 新功能不要直接让 Agent 写完整实现；复杂功能先定边界和骨架，再实施，再补测试。
