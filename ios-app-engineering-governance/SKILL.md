@@ -52,6 +52,7 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 - Swift 类型、Protocol、Persistence 显式边界：读 `references/swift-type-protocol-persistence-boundaries.md`。
 - Clean Architecture / MVVM 边界检查：读 `references/clean-architecture-boundaries.md`。
 - SwiftUI 组件治理、设计系统和交互一致性：读 `references/swiftui-component-governance.md`。
+- SwiftUI `List` / `LazyVStack` / `ForEach` 绑定可变数组，出现 `$items[index]`、`Binding` collection subscript、删改/重排后的数组越界、AttributeGraph 或 prefetch 崩溃：读 `references/swiftui-mutable-collection-binding-lifetimes.md`；若属于线上问题或发布关键交互，再读 `references/release-critical-interaction-testing.md`。
 - App 内标题、按钮、引导、空状态、Toast/Alert/Sheet、错误恢复、付费墙、辅助功能或本地化表达：读 `references/user-facing-copy-and-feedback-governance.md`；若同时改动组件交互，再读 `references/swiftui-component-governance.md`。
 - App 语言、地区、Locale、Calendar、TimeZone、12/24 小时制、数字/货币/单位/复数、日期时间格式化或 SwiftUI Locale 注入：读 `references/localization-formatting-and-time-semantics.md`；若问题只在部分 iOS 版本出现，再同时读 `references/ios-version-compatibility-adapters.md`。
 - 图片、贴纸、视频或其他画布元素的移动/缩放/旋转、选中态、手势竞争和交互性能：读 `references/canvas-transform-gesture-governance.md`。
@@ -126,6 +127,7 @@ Explicitly not accepted:
 - release-critical 的点击、文本输入和画布交互改动必须用真实命中/焦点断言验证，并覆盖最低与最新可用支持系统。
 - release-critical 用户交互不能只靠 source guard、直接 responder 调用或手工触发 recognizer 证明；跨进程风险必须有真实 XCUITest 事件链，手感和逐帧性能仍由目标真机补充。
 - release-critical 改动必须检查 async、Timer、Task 生命周期、测试隔离和依赖注入风险。
+- SwiftUI lazy/cached child 不得长期持有可变数组下标或 `Binding<Array.Element>`；跨刷新只保存稳定 identity，写入时重新解析当前元素，元素已删除则拒绝迟到写入。
 - 支持旧 iOS 的 SwiftUI `View` / `ObservableObject` 不得未经专项评审直接新增复杂 stored async closure；优先改为同步 intent + Store/ViewModel 状态，或由不参与 SwiftUI/Observation 反射的具体引用边界封装，并在最低支持系统真实挂载触发该条件分支。
 - 用户可见提示必须对应真实控件、真实手势和实际状态结果；不得直接暴露内部模型术语或底层错误原文，并应按 Toast、Alert、Sheet 等容器的信息预算选择展示层级。
 - 不得把 App 语言、展示 Locale、格式化 Locale、Calendar、TimeZone、Storefront 或服务区域当成同一个概念相互推断；SwiftUI 展示环境与显式 formatter 必须保持职责分离。
