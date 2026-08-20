@@ -51,12 +51,16 @@ an Alert, Sheet, or detail surface.
 - For success, confirm only the result the user just completed.
 - For failure, state the unfinished action and the next useful step.
 - For partial success, name exactly what changed and what did not.
+- Match the recovery promise to the actual error contract. A non-retryable persistent-content failure
+  must not say “try again later” when the screen offers no retry and reopening cannot heal the data.
 - Do not blame the user with labels such as “illegal,” “invalid,” or “wrong operation.”
 - Do not use vague endings such as “Something went wrong” when retrying, reselecting,
   editing, or choosing another method is possible.
 - Do not attach marketing copy to operational success or error feedback.
 - When several messages are sequenced, define ordering, deduplication, cancellation, and
   collision behavior so unrelated feedback does not interleave.
+- Offer contact/support only when the route is genuinely available. Prepare the destination before
+  dismissing the current terminal surface so a failed handoff does not strand the user.
 
 ## Tone And Rhythm
 
@@ -82,6 +86,8 @@ an Alert, Sheet, or detail surface.
   their reading budgets or purposes differ.
 - Check VoiceOver reading order and whether labels describe the control's current state and
   available action without duplicating nearby text.
+- Recovery explanations and consequences must remain fully readable. Do not use truncation or a
+  line limit to fit them into a fixed error container; use a scrollable detail/error surface instead.
 
 ## Engineering Boundaries
 
@@ -99,7 +105,11 @@ an Alert, Sheet, or detail surface.
 - Verify every changed message against the real control, gesture, state transition, and
   partial-failure behavior.
 - Check all supported languages on a narrow device and with larger Dynamic Type.
-- Check truncation, VoiceOver order, plural branches, and sequential feedback collisions.
+- Check truncation, VoiceOver order, plural branches, sequential feedback collisions, safe-area
+  placement, and whether the recovery action remains reachable by scrolling.
+- Mount the complete production error/feedback composition inside its real parent layout. Testing an
+  isolated Text or copied Debug VStack does not prove that toolbars, overlays, or ignored safe areas
+  will leave the message readable.
 - Add focused tests for high-risk dynamic copy involving permissions, purchases, sharing,
   destructive actions, or access restrictions.
 - If automated forbidden-term checks are useful, scope them to actual user presentation
@@ -110,6 +120,8 @@ an Alert, Sheet, or detail surface.
 - Internal implementation terms presented as user instructions.
 - Raw service, framework, or localized system errors shown directly to users.
 - A Toast carrying a decision, a long explanation, or more information than users can read.
+- A persistent/non-retryable error described as temporary, or a support action shown without a viable route.
+- Ellipsizing recovery guidance, consequences, or the only path to assistance.
 - Copy written before verifying the actual interaction.
 - Literal localization that changes the meaning, limit, consequence, or recovery path.
 - Brand language that hides cost, privacy, entitlement, destructive behavior, or failure.

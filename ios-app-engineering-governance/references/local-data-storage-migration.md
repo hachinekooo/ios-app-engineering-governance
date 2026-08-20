@@ -2,6 +2,10 @@
 
 用于改动 GRDB/SQLite schema、Keychain、UserDefaults、文件路径、缓存、导入导出格式、加密参数、用户内容存储或备份策略时。
 
+本 reference 负责 schema/path/version 的演进、兼容读取和搬迁。数据 decode 后是否满足当前 Domain
+不变量、完整快照/增量片段如何校验与 merge，由 `swift-type-protocol-persistence-boundaries.md` 负责；
+普通损坏数据准入不应被误写成 migration。
+
 ## 触发时机
 
 - 新增/删除/重命名数据库表、列、索引、枚举值或本地模型字段。

@@ -1,6 +1,6 @@
 # 阶段：接入新的高风险能力
 
-用于接入 StoreKit/IAP、后端 API、analytics、push、remote config、cloud identity、crash reporting、公开分发等能力之前。
+用于接入 StoreKit/IAP、后端 API、analytics、push、remote config、cloud identity、crash reporting、公开分发等能力之前。它负责接入顺序和跨领域边界，不替代对应 capability reference 的专项实现与验证规则。
 
 ## 触发时机
 

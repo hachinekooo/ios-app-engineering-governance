@@ -129,6 +129,10 @@ ForEach(itemIDs, id: \.self) { itemID in
 
 不要把所有 `ForEach(indices)` 一律判错。静态装饰数组、不可变 geometry sample 等没有结构突变时可以成立；结论必须结合所有权和生命周期。
 
+本 reference 只处理 SwiftUI child 与可变集合的 Binding/identity lifetime。持久数据本身的重复
+identity、页序、完整快照/增量片段和 merge 规则由 `swift-type-protocol-persistence-boundaries.md`
+负责；不要把两个问题都归结为“数组越界”。
+
 ## 最小测试矩阵
 
 线上确认问题至少覆盖：
@@ -139,6 +143,10 @@ ForEach(itemIDs, id: \.self) { itemID in
 4. 插入、重排后验证意图仍落到相同 ID。
 5. 删除目标后主动触发迟到 callback，验证返回失败且相邻元素未变化。
 6. 在最低支持 iOS 与主要最新 iOS runtime 各跑一次。
+7. 对编辑器/分页等高变更集合增加 deterministic operation sequence：添加、修改、删除、再添加、
+   中间删除、尾部删除和重排反复组合，并与独立 reference model 比较最终 ID、顺序和内容。
+8. 压力规模应覆盖当前合理业务规模或计划上限附近，不为追求数字盲目制造超大 fixture；测试既要
+   证明稳定，也要证明每次 intent 始终落到正确 identity。
 
 source guard 可以防止 `$items[index]` 反模式回归，但只能作为补充，不能替代真实挂载和数据结果断言。
 
@@ -149,3 +157,4 @@ source guard 可以防止 `$items[index]` 反模式回归，但只能作为补�
 - `try?`、空白占位或吞掉 fatal，而仍保留旧 index 写入路径。
 - 仅把 `ForEach` 的 `id` 改成稳定 ID，但 child 继续捕获 index。
 - 只验证“不崩”，不验证迟到写入是否污染相邻元素。
+- 只跑一次 add/delete happy path，没有覆盖重复操作序列和最终数据等价性。

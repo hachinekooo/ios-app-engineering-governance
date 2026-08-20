@@ -1,6 +1,6 @@
 # 阶段：TestFlight / App Store 发布前检查
 
-用于 archive、TestFlight 上传、App Store 提审、灰度发布、紧急 hotfix、版本 tag 之前。
+用于 archive、TestFlight 上传、App Store 提审、灰度发布、紧急 hotfix、版本 tag 之前。它负责发布总审查与专项路由，不替代 App Store 合规、具体能力或 build/test 证据 reference。
 
 ## 触发时机
 

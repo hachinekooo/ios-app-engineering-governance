@@ -1,6 +1,6 @@
 # 公开发布与 Secrets
 
-仅当 visibility 是 `open-source`、`mixed`、`public-demo`、external delivery、SDK/sample release，或用户明确要求 public cleanup 时读取。闭源项目仍做通用 secrets 检查，但不默认改写 public docs。
+仅当 visibility 已确认是 `open-source`、`mixed`、`public-demo`、external delivery、SDK/sample release，或用户明确要求 public cleanup 时读取。它负责分类后的公开清理，不负责推断项目 visibility。闭源项目仍做通用 secrets 检查，但不默认改写 public docs。
 
 ## 触发时机
 

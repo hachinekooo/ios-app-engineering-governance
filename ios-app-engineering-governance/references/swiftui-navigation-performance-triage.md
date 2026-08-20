@@ -2,6 +2,10 @@
 
 用于排查 SwiftUI `NavigationStack` push、Tab 切换、AttributeGraph、跨 iOS 版本卡死、CPU/内存持续上涨。
 
+本 reference 只负责 navigation/AttributeGraph performance triage。若问题是 Sheet 覆盖、前后台、
+`onDisappear` 清理、route start/resume/finish 或 root 重建后的会话状态，转读
+`swiftui-presentation-session-lifecycle.md`。
+
 ## 判断规则
 
 - 不要让多个重量级 Tab 页面常驻在同一个全局 `NavigationStack` + 隐藏 `ZStack` 中；push 一个二级页时，隐藏页面也可能进入 AttributeGraph 更新。

@@ -2,6 +2,9 @@
 
 用于处理 SwiftUI 大型 `View`、复杂 sheet/modal、泛型树过深、`AnyView` 使用、AttributeGraph metadata scan。它不是通用组件治理，也不替代 navigation triage；只回答“类型边界怎么收窄”。
 
+它也不决定业务 session lifetime。若 root identity 重建导致重复 start、误 cleanup 或会话状态丢失，
+转读 `swiftui-presentation-session-lifecycle.md`，不要用 `AnyView` 掩盖 ownership 问题。
+
 ## 判断原则
 
 - 行数不是架构健康的唯一标准；它主要提示 cognitive load（认知负担）、状态耦合、泛型树复杂度和误改风险。

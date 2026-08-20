@@ -1,7 +1,7 @@
 interface:
-  display_name: "iOS 应用工程治理"
-  short_description: "治理 iOS 工程、交互文案、能力接入与发布风险"
-  default_prompt: "使用 $ios-app-engineering-governance 检查当前 iOS 项目的工程治理、用户体验表达与生命周期风险：先判断 phase、capability 和 governance scope，再按需读取 reference。"
+  display_name: "iOS 工程治理与风险审查"
+  short_description: "审查 iOS 架构、生命周期、数据、测试与发布风险"
+  default_prompt: "使用 $ios-app-engineering-governance 识别当前 iOS 任务的阶段、能力与风险范围，只读取相关 reference，并给出清晰边界和最小验证。"
 
 policy:
   allow_implicit_invocation: true

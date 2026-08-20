@@ -1,9 +1,9 @@
 ---
 name: ios-app-engineering-governance
-description: iOS 应用工程治理与生命周期风险检查。用于 Codex 处理 Swift/SwiftUI 架构与性能、用户可见文案与反馈、本地化/国际化、Locale/Calendar/TimeZone 与数字日期格式化、测试工程化/TDD/Test Plan、XCUITest、SwiftUI/UIKit 画布手势、hit-testing、键盘焦点、跨 iOS 版本事件传递、新项目启动、能力接入、功能开发、工程重构、TestFlight/App Store 发布、公开交付或线上问题复盘；尤其涉及 HIG、Toast/Alert/Sheet、错误恢复、Xcode 配置、StoreKit/IAP、APNs、后端 API、remote config、analytics、privacy、secrets、release validation 或 git policy 时使用。不要假设每个项目都有全部能力；先识别 phase、capability 和 governance scope，再按需读取 references。
+description: 治理 iOS 应用的架构与数据边界、SwiftUI 生命周期和交互、用户反馈与本地化、测试体系、能力接入及发布风险。用于新项目约束、复杂功能或重构评审、线上事故根因治理、TestFlight/App Store 审查；不用于无需治理判断的普通局部代码编辑。先识别 phase、capability 和 scope，再按需读取 references。
 ---
 
-# iOS App Engineering Governance
+# iOS 应用工程治理
 
 这是一个面向 iOS 项目的工程治理 skill。它不只是“上线前风险检查官”，也覆盖新项目约束、Agent 协作方式、Swift 工程质量、Clean Architecture 边界、版本兼容适配、发布验证和公开边界。
 
@@ -40,50 +40,93 @@ description: iOS 应用工程治理与生命周期风险检查。用于 Codex �
 6. 如果关键项目事实不明确，并且会影响判断，先问一个简短问题，或建议补一条最小 `AGENTS.md` 约束；项目事实放项目自己的 `AGENTS.md` 或私有文档，不写进通用 skill。
 7. 输出 findings（发现的问题）时按风险分级，并写明最小验证方式。
 
+## Reference 职责模型
+
+- **阶段类**只回答“何时检查、按什么顺序加载”，不重复专项规则。
+- **基础类**拥有跨功能稳定不变量，例如架构、数据准入、并发和迁移。
+- **SwiftUI/体验类**拥有一个明确的交互、生命周期、渲染或表达问题域。
+- **能力类**只负责一种可选系统能力；项目没有该能力时不要加载。
+- **验证类**负责如何取得可信证据，不代替生产代码的领域规则。
+- 每个 reference 只有一个 primary owner（主职责）；只有任务真正跨越边界时才组合读取。
+
 ## Reference 路由
 
-- 新项目启动：读 `references/phase-new-project.md`。
-- 项目事实/AGENTS 约束缺失：读 `references/project-facts-and-agents.md`。
-- 需要创建或修订项目根 `AGENTS.md`：读 `references/agents-template-ios.md`。
-- 未正式上线前清理兼容/过渡口径：读 `references/prelaunch-clean-implementation.md`。
-- 新功能需要多步 Agent 接力：读 `references/agent-feature-workflow.md`。
+### 1. 项目阶段与 Agent 协作
+
+- 新项目启动与第一版工程边界：读 `references/phase-new-project.md`。
+- 项目事实缺失或同类误判反复发生：读 `references/project-facts-and-agents.md`；需要生成结构时再读 `references/agents-template-ios.md`。
+- 新增跨环境、账号、隐私或付费的高风险能力：先读 `references/phase-new-capability.md`，再读对应 capability reference。
+- TestFlight、App Store、hotfix 或版本发布前总审查：先读 `references/phase-release-review.md`，再加载实际涉及的专项 reference。
+- 尚未正式上线，需要清除临时兼容或过渡实现：读 `references/prelaunch-clean-implementation.md`。
+- 中大型功能、跨层重构或多步 Agent 接力：读 `references/agent-feature-workflow.md`。
 - 创建、移动或整理项目文档：读 `references/agent-documentation-hygiene.md`。
-- Swift 基础代码质量检查：读 `references/swift-code-quality-baseline.md`。
-- Swift 类型、Protocol、Persistence 显式边界：读 `references/swift-type-protocol-persistence-boundaries.md`。
-- Clean Architecture / MVVM 边界检查：读 `references/clean-architecture-boundaries.md`。
-- SwiftUI 组件治理、设计系统和交互一致性：读 `references/swiftui-component-governance.md`。
-- SwiftUI `List` / `LazyVStack` / `ForEach` 绑定可变数组，出现 `$items[index]`、`Binding` collection subscript、删改/重排后的数组越界、AttributeGraph 或 prefetch 崩溃：读 `references/swiftui-mutable-collection-binding-lifetimes.md`；若属于线上问题或发布关键交互，再读 `references/release-critical-interaction-testing.md`。
-- App 内标题、按钮、引导、空状态、Toast/Alert/Sheet、错误恢复、付费墙、辅助功能或本地化表达：读 `references/user-facing-copy-and-feedback-governance.md`；若同时改动组件交互，再读 `references/swiftui-component-governance.md`。
-- App 语言、地区、Locale、Calendar、TimeZone、12/24 小时制、数字/货币/单位/复数、日期时间格式化或 SwiftUI Locale 注入：读 `references/localization-formatting-and-time-semantics.md`；若问题只在部分 iOS 版本出现，再同时读 `references/ios-version-compatibility-adapters.md`。
-- 图片、贴纸、视频或其他画布元素的移动/缩放/旋转、选中态、手势竞争和交互性能：读 `references/canvas-transform-gesture-governance.md`。
-- SwiftUI/UIKit 混合层级的点击穿透、hit-testing、Responder Chain、键盘焦点或跨系统事件差异：读 `references/swiftui-uikit-hit-testing-and-focus.md`。
-- SwiftUI 导航 push、Tab 切换、AttributeGraph、跨系统卡死/内存上涨：读 `references/swiftui-navigation-performance-triage.md`。
-- SwiftUI 大型 View、泛型树、`AnyView`、类型擦除、AttributeGraph metadata scan：读 `references/swiftui-type-erasure-and-large-view-boundaries.md`。
-- SwiftUI `View` / `ObservableObject` 新增或调整 stored closure，尤其是 optional、async、throws、复杂参数或复杂返回类型：即使任务表面只是卡片、Sheet、详情层或按钮接线，也必须读 `references/swiftui-type-erasure-and-large-view-boundaries.md`；若项目支持旧 iOS，再同时读 `references/ios-version-compatibility-adapters.md` 和 `references/release-critical-interaction-testing.md`。
-- 新能力接入：读 `references/phase-new-capability.md`，再读对应 capability reference。
-- 发布前检查：读 `references/phase-release-review.md`，再读对应 capability reference。
-- iOS 分发环境识别：读 `references/ios-distribution-environment.md`。
-- iOS 版本兼容/API 适配层，或同一 API 在不同系统 runtime 上行为不同：读 `references/ios-version-compatibility-adapters.md`；若差异涉及 Locale、Foundation/ICU、数字日期或时间，再同时读 `references/localization-formatting-and-time-semantics.md`。
-- iOS Simulator runtime、destination 和多系统验证矩阵：读 `references/simulator-runtime-validation-matrix.md`。
-- 长期可回放渲染/特效治理：读 `references/long-lived-rendering-effects-governance.md`。
-- 多 target/extension/PrivacyInfo：读 `references/ios-targets-extensions-privacy.md`。
-- 本地数据/数据库/文件迁移：读 `references/local-data-storage-migration.md`。
-- Swift 并发/生命周期风险：读 `references/swift-concurrency-lifecycle-pitfalls.md`。
-- Swift 测试隔离/Mock 规则：读 `references/swift-test-isolation.md`。
-- 测试工程分层、risk-based TDD、Test Plan、release-critical 矩阵或 UI 自动化：读 `references/release-critical-interaction-testing.md`；若涉及点击、焦点或手势，再同时读取对应交互 reference。
-- 后端/API/remote config：读 `references/capability-backend-api.md`。
-- StoreKit/IAP/subscription：读 `references/capability-storekit-iap.md`。
-- App Store Connect/审核/合规：读 `references/capability-app-store-review.md`。
-- Debug 工具/release gate：读 `references/debug-and-release-gates.md`。
-- Analytics/privacy/crash/logs：读 `references/capability-analytics-privacy.md`。
-- Push/APNs：读 `references/capability-push-notifications.md`。
-- Cloud identity/session/token/entitlement：读 `references/capability-cloud-identity-session.md`。
-- 开源/公开交付/项目可见性：先读 `references/project-visibility-and-boundary.md`；只有确实相关时再读 `references/public-release-and-secrets.md`。
-- 任何影响发布的改动：读 `references/validation-and-git.md`。
 
-## 输出格式
+### 2. 架构、Swift 与持久数据
 
-使用这个紧凑格式：
+- Swift 文件和局部实现的质量基线：读 `references/swift-code-quality-baseline.md`。
+- View、ViewModel、Service、Repository、Domain 的分层职责：读 `references/clean-architecture-boundaries.md`。
+- 类型、Protocol、外部/历史数据的 semantic admission，以及快照、fragment、identity、order 和 merge 契约：读 `references/swift-type-protocol-persistence-boundaries.md`。
+- 数据库 schema、文件路径、Keychain、UserDefaults 或格式版本升级：读 `references/local-data-storage-migration.md`；不要用迁移规则代替数据准入。
+- Task、Timer、continuation、actor、取消、迟到发布和异步资源 owner：读 `references/swift-concurrency-lifecycle-pitfalls.md`。
+
+### 3. SwiftUI 生命周期、交互与性能
+
+- 普通组件职责、状态位置、设计系统和复用边界：读 `references/swiftui-component-governance.md`。
+- `onAppear` / `onDisappear`、Sheet、`fullScreenCover`、前后台、route session、root identity 或会话状态：读 `references/swiftui-presentation-session-lifecycle.md`；涉及异步任务时再读 concurrency reference。
+- `List`、Lazy 容器、`ForEach` 绑定可变数组，或删除/重排后的下标与 Binding 崩溃：读 `references/swiftui-mutable-collection-binding-lifetimes.md`。
+- SwiftUI/UIKit 点击穿透、hit-testing、Responder Chain、键盘和焦点：读 `references/swiftui-uikit-hit-testing-and-focus.md`。
+- 画布元素移动、缩放、旋转、选中态和手势竞争：读 `references/canvas-transform-gesture-governance.md`。
+- NavigationStack、Tab、AttributeGraph、跨系统卡死或内存上涨：读 `references/swiftui-navigation-performance-triage.md`。
+- 大型 View、泛型树、`AnyView`、stored closure 或 metadata scan：读 `references/swiftui-type-erasure-and-large-view-boundaries.md`；支持旧 iOS 时同时加载 compatibility 与 interaction-testing reference。
+
+### 4. 用户体验、本地化与长期渲染
+
+- 标题、按钮、Toast、Alert、Sheet、错误恢复、反馈入口和辅助功能表达：读 `references/user-facing-copy-and-feedback-governance.md`；若问题包含布局或交互，再读 component reference。
+- App 语言、Locale、Calendar、TimeZone、数字、货币、单位、复数和日期时间格式化：读 `references/localization-formatting-and-time-semantics.md`；系统版本差异再读 compatibility reference。
+- 可保存或长期回放的视觉配置、renderer identity、终态资源 readiness、generation 发布和稳定降级：读 `references/long-lived-rendering-effects-governance.md`。
+
+### 5. 测试、验证、Debug 与系统兼容
+
+- 测试分层、risk-based TDD、Test Plan、真实 XCUITest journey 和可信 oracle：读 `references/release-critical-interaction-testing.md`，并同时加载被测领域的 reference。
+- Mock、fixture、依赖注入、并行测试和测试环境隔离：读 `references/swift-test-isolation.md`。
+- Simulator runtime、destination、最低系统和多系统验证矩阵：读 `references/simulator-runtime-validation-matrix.md`。
+- 新旧 iOS API、SwiftUI runtime 差异和 compatibility adapter：读 `references/ios-version-compatibility-adapters.md`。
+- Debug 菜单、UI automation fixture、诊断 marker、mock 状态和 Release gate：读 `references/debug-and-release-gates.md`。
+- 最终 build/test 证据、diff、staging、commit 和 Git 边界：读 `references/validation-and-git.md`。
+
+### 6. 可选能力、分发与公开边界
+
+- Debug、TestFlight、App Store 安装来源及其服务环境映射：读 `references/ios-distribution-environment.md`。
+- Widget、Extension、App Group、Entitlements 和 PrivacyInfo：读 `references/ios-targets-extensions-privacy.md`。
+- Backend API 或 remote config：读 `references/capability-backend-api.md`。
+- StoreKit、IAP、subscription 或购买恢复：读 `references/capability-storekit-iap.md`。
+- Cloud identity、session、token 或 server entitlement：读 `references/capability-cloud-identity-session.md`。
+- Analytics、crash reporting、privacy、consent 或 logs：读 `references/capability-analytics-privacy.md`。
+- Push、APNs 或 notification extension：读 `references/capability-push-notifications.md`。
+- App Store Connect、审核、权限文案、隐私问答或出口合规：读 `references/capability-app-store-review.md`。
+- 开源、外部交付或 visibility 不明确：先读 `references/project-visibility-and-boundary.md`；只有确认需要公开清理时再读 `references/public-release-and-secrets.md`。
+
+## Reference 维护规则
+
+只有同时满足以下条件，才新增独立 reference：
+
+- 能跨多个功能或项目复用，并会实质改变实现、评审或验证决策。
+- 拥有稳定且非显而易见的不变量、失败域或合规边界。
+- 有清楚触发条件、独立 primary owner 和可执行的最小验证。
+- 无法自然归入现有 reference；能补充现有 owner 时不得另建文件。
+
+命名和内容遵循以下约束：
+
+- 文件名使用 lowercase kebab-case；优先使用稳定前缀：`phase-`、`capability-`、`swiftui-`、`swift-`、`ios-`、`agent-`、`project-`。
+- 名称描述治理对象或失败域，不使用具体产品、类名、版本、设备、单次事故或临时方案命名。
+- 标题和首段必须说明“何时读取、负责什么”；容易混淆时同时写明“不负责什么”。
+- 每个 reference 在本路由中只保留一个 primary entry；组合读取写在边界处，不复制另一文件的规则正文。
+- 项目事实进入项目 `AGENTS.md` 或 docs；事故细节进入 issue/复盘；可执行不变量优先进入代码和测试。
+- 不因文件较长就拆分；只有触发条件和职责真正分离时才拆分。
+
+## 审查输出（按需）
+
+仅在用户请求审查、审计、发布检查或风险报告时使用这个紧凑格式；实现类任务按结果自然汇报，不强制套模板：
 
 ```text
 Scope:
@@ -110,26 +153,17 @@ Explicitly not accepted:
 - ...
 ```
 
-## 硬规则
+## 共享硬规则
 
-- 不要假设项目一定有后端、analytics、IAP、push、remote config 或开源发布。
-- 不要把闭源项目当成开源项目做 public cleanup，除非用户明确要求。
-- 不要因为项目闭源就跳过 secrets 检查。
-- 不允许 test/staging/debug 配置缺失时 fallback（回退）到 production。
-- 不要只用 `#if DEBUG` 判断全部环境；TestFlight 与 App Store 需要独立 distribution environment 识别。
-- 不允许仅凭本地 StoreKit 成功就认定云端权益成立。
-- 不允许把 Debug 便利状态、mock 状态或本地 `.storekit` 状态当成 TestFlight/App Store 事实。
-- 不要只检查主 app target；widget、extension、package resource、PrivacyInfo、entitlements 也要按发布包一起检查。
-- 不允许无限期保留旧 endpoint、旧 token 行为或临时兼容逻辑；除非有明确迁移和下线日期。
-- 未正式上线前，优先采用最佳实践和原地重构，不为了旧实现保留兼容口径；但仍必须遵守目标 iOS 版本兼容要求。
-- 新旧系统 API 差异应收敛到版本兼容适配层，不要在业务 View/Service 到处散写 `#available`。
-- 复杂画布手势必须有唯一的 recognizer/session owner；不得让元素内、元素外或不同业务页面各自复制变换状态机。
-- release-critical 的点击、文本输入和画布交互改动必须用真实命中/焦点断言验证，并覆盖最低与最新可用支持系统。
-- release-critical 用户交互不能只靠 source guard、直接 responder 调用或手工触发 recognizer 证明；跨进程风险必须有真实 XCUITest 事件链，手感和逐帧性能仍由目标真机补充。
-- release-critical 改动必须检查 async、Timer、Task 生命周期、测试隔离和依赖注入风险。
-- SwiftUI lazy/cached child 不得长期持有可变数组下标或 `Binding<Array.Element>`；跨刷新只保存稳定 identity，写入时重新解析当前元素，元素已删除则拒绝迟到写入。
-- 支持旧 iOS 的 SwiftUI `View` / `ObservableObject` 不得未经专项评审直接新增复杂 stored async closure；优先改为同步 intent + Store/ViewModel 状态，或由不参与 SwiftUI/Observation 反射的具体引用边界封装，并在最低支持系统真实挂载触发该条件分支。
-- 用户可见提示必须对应真实控件、真实手势和实际状态结果；不得直接暴露内部模型术语或底层错误原文，并应按 Toast、Alert、Sheet 等容器的信息预算选择展示层级。
-- 不得把 App 语言、展示 Locale、格式化 Locale、Calendar、TimeZone、Storefront 或服务区域当成同一个概念相互推断；SwiftUI 展示环境与显式 formatter 必须保持职责分离。
-- 新功能不要直接让 Agent 写完整实现；复杂功能先定边界和骨架，再实施，再补测试。
-- 不要把真实域名、token、数据库名、project ID、服务器路径、内部 repo 名写进通用 skill。
+- 不假设项目拥有任何可选能力，也不因项目闭源而跳过 secrets 和发布包泄漏检查。
+- test、staging 或 Debug 配置缺失时不得 fallback 到 production；distribution environment 与 backend environment 必须分别建模。
+- Debug、mock、本地 StoreKit 和诊断状态不能作为 TestFlight/App Store 的真实业务证据。
+- 发布检查覆盖整个产品包，包括 app、Widget、Extension、package resources、entitlements 和 PrivacyInfo。
+- 临时兼容、旧 endpoint 或过渡行为必须有必要性与退出条件；系统版本差异收敛到 compatibility boundary。
+- 外部、历史和持久数据 decode 成功不等于业务合法；进入 Domain/runtime 前必须进行可失败的语义准入，不得用 fatal、强制解包或 duplicate-key trap 处理数据错误。
+- 快照、fragment、batch 和 merge 必须声明各自拥有的事实与重叠策略，避免 UI、runtime 和 persistence 各自形成不同真值。
+- 页面显隐、App 前后台和 SwiftUI root 重建不等于 route session 结束；不可逆 cleanup 由稳定的 session owner 幂等触发。
+- Lazy/cached child 跨刷新只保存稳定 identity，不长期持有可变数组下标；completed renderer 只消费已发布的同代终态输入，不因 remount 再次回源。
+- 用户提示必须对应真实结果和可执行恢复动作；语言、Locale、Calendar、TimeZone、Storefront 与服务区域不得互相推断。
+- release-critical 行为必须用匹配风险的真实 journey、可信 oracle 和实际可用 runtime 验证；source guard 只能作为辅助证据。
+- 通用 skill 不保存项目真实 endpoint、token、数据库名、project ID、服务器路径、内部 repo 名或单次事故细节。

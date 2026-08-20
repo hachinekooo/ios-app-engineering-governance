@@ -1,6 +1,6 @@
 # 项目可见性与边界
 
-用于开源、公开交付、SDK/demo 发布、README 清理、敏感边界判断，或 visibility 不明确且会影响检查结论时。
+用于开源、公开交付、SDK/demo 发布、README 清理、敏感边界判断，或 visibility 不明确且会影响检查结论时。它只负责分类与确定边界；确认需要公开清理后，再读 `public-release-and-secrets.md` 执行检查。
 
 ## 分类
 

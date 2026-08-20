@@ -1,6 +1,6 @@
 # 验证与 Git 策略
 
-用于 release-impacting changes、新能力接入、公开交付、hotfix、最终 review。
+用于 release-impacting changes、新能力接入、公开交付、hotfix、最终 review。它负责可复核的 build/test/diff 证据与 Git 边界，不替代被改领域的生产规则或 App Store 合规判断。
 
 ## 触发时机
 

@@ -1,6 +1,6 @@
 # 能力：App Store Connect / 审核 / 合规
 
-用于 App Store 提审、TestFlight 外测、App Store Connect 元数据、权限文案、隐私问答、IAP 关联、出口合规或审核备注相关任务。
+用于 App Store 提审、TestFlight 外测、App Store Connect 元数据、权限文案、隐私问答、IAP 关联、出口合规或审核备注相关任务。它负责 App Store Connect 与审核合规事实；发布总编排读 `phase-release-review.md`，本地验证与 Git 证据读 `validation-and-git.md`。
 
 ## 触发时机
 
