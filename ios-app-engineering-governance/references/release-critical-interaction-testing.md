@@ -20,6 +20,8 @@ sheet 和跨系统事件传递的发布关键回归。
 - 哪些 overlay、recognizer、sheet 或系统版本可能截断事件？
 - 成功结果是状态变化、first responder、键盘输入、持久化，还是连续帧响应？
 - 哪个 production owner 应该存活，经过 temporarily hidden、root remount 或异步迟到后何时才算稳定？
+- 对单选画布，oracle 必须同时说明“完整 selected ID 集合”和“实际 transform target”；只读取第一个
+  selected 元素会把多选错误伪装成正确结果。
 
 调用 `becomeFirstResponder()` 只能证明 API 可用，不能证明用户 tap 能到达输入组件；
 直接调用 recognizer callback 也不能证明系统手势仲裁正常。
@@ -87,6 +89,8 @@ test oracle（测试判定依据）要尽量靠近用户最终看到或实际消
 
 Debug harness 必须按单一场景 opt-in，只装配 production component/owner，不复制被测规则；透明按钮、
 overlay、环境变量或诊断 marker 不能影响其他测试的 hit-testing、布局、资源选择或截图。
+若 scenario 需要暴露诊断状态，marker 必须来自 production consumer 的真实结果，并能观察集合基数或
+目标 identity，不能仅输出 `first(where:)` 一类会掩盖非法状态的派生值。
 
 ## Test Plan、Suite 与 Tag
 
@@ -136,6 +140,7 @@ overlay、环境变量或诊断 marker 不能影响其他测试的 hit-testing�
 - XCUITest 依赖中文/英文文案、绝对坐标、固定 `sleep`、真实账号或测试顺序。
 - 为通过测试复制一套生产交互逻辑，或让 Debug harness 泄漏到 Release。
 - 只测试 isolated state object，却宣称 production route owner 接线正确。
+- 用只显示第一个匹配元素的 fixture marker 断言单选或 transform 正确。
 - 用上游 enum/diagnostic value 代替实际 renderer、目标 ScrollView 或最终用户结果。
 - Debug fixture 默认注入透明可命中 overlay 或环境 override，污染其他正常 journey。
 - 仅凭模拟器动画观感宣称 60/120Hz 真机手感稳定。

@@ -81,6 +81,12 @@ touch input
 ## 选中态与操作控件
 
 - selection overlay 是画布基础设施，不应由每个业务元素自行复制。
+- 单选画布必须有明确不变量：同一交互域内任一时刻至多一个元素处于 selected；选框、删除控件、
+  transform target 和 accessibility 状态都从同一份 selection state 推导。
+- 集合内的单选切换要一次构造完整的新状态后写回；不要先逐项清空旧元素、再单独写入新元素。
+  连续 collection Binding 写入会发布中间状态，可能留下多个 selected 标记。
+- 不要用 `first(where: isSelected)` 掩盖非法多选状态后继续驱动变换；diagnostics/debug assert 应能
+  发现 selected IDs 数量超过一，生产路径则应通过状态转换避免产生该状态。
 - 明确四个角槽位、删除/关闭等稳定语义、空槽位隐藏规则和按钮 hit target。
 - 选择框只负责展示和已声明控件的命中；透明区域不能无意吞掉画布点击。
 - 点击空白区域取消选中、点击元素切换选中、选中视觉资产时收起键盘等行为由画布容器统一协调。
@@ -96,7 +102,7 @@ touch input
 ## 诊断
 
 - 诊断日志按 session 聚合，而不是逐帧完整打印。
-- 建议记录：session ID、target ID、组件集合、baseline、raw/applied delta、scale range、rotation range、frame interval 异常、commit 原因和主线程长任务关联。
+- 建议记录：session ID、selected IDs、active target ID、组件集合、baseline、raw/applied delta、scale range、rotation range、frame interval 异常、commit 原因和主线程长任务关联。
 - 高频日志必须可分类开关，并在 Release/TestFlight/App Store 构建中强制失效。
 - 仅凭 session 结束摘要不能证明逐帧流畅；掉帧问题还要结合 Instruments、signpost、Main Thread Checker 或可控帧间隔采样。
 
@@ -107,6 +113,8 @@ touch input
 - 快速缩放、快速旋转、增减手指、连续结束后立即开始下一次 session。
 - scale 上下限、画布边缘、旋转后选择框和角落控件。
 - 点击空白取消、点击控件不触发画布变换、文本输入与视觉资产选择切换。
+- 至少两个元素时，直接 A → B（中间不点击空白）后断言仅 B 选中，并确认下一次拖动/缩放实际作用于 B；
+  再验证空白取消选中后，元素和正文各自恢复预期交互。
 - sheet、ScrollView、系统边缘返回手势共存场景。
 - 最低与最新可用支持系统各跑 focused integration tests；高风险改动再做真机手感验证。
 - 测试变换输出、session 状态机和真实 recognizer 安装范围；不要只做源码字符串断言。
@@ -118,6 +126,7 @@ touch input
 - 逐帧写领域模型、保存草稿或生成快照。
 - 用固定延迟掩盖 session 结束后的竞争。
 - 只验证最终数值正确，不验证连续过程、命中范围和下一次 session。
+- 让“第一个 selected 元素”同时充当选框、删除和 transform target，而不验证 selected 集合的基数与目标一致性。
 - 只在最新 iOS 或单一刷新率设备上验证 release-critical 画布交互。
 
 ## Apple 官方依据
