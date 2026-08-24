@@ -65,6 +65,24 @@ ios-app-engineering-governance/
 
 `SKILL.md` stays concise and routes Codex to focused reference files only when needed. The references are intentionally topic-sized, so agents can load the minimum context required for a task.
 
+## Optional SwiftUI Pro Review
+
+This skill can coordinate with [SwiftUI Pro](https://github.com/twostraws/SwiftUI-Agent-Skill) when the user explicitly requests an external SwiftUI-focused second opinion. The governance skill remains authoritative for project facts, business contracts, architecture, compatibility, persistence, testing, and release risk; SwiftUI Pro contributes only specialist API, view, state-flow, performance, and accessibility guidance.
+
+For Codex, set the installed SwiftUI Pro runtime manifest at
+`${CODEX_HOME:-$HOME/.codex}/skills/swiftui-pro/agents/openai.yaml` to explicit-only:
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+After installation or upgrade, verify that Codex registers exactly one `swiftui-pro` entry, that its `SKILL.md` matches
+the reviewed version, and that its declared references are real readable files rather than stale nested placeholders.
+The reviewed upstream baseline is SwiftUI Pro `1.1.0`. See
+[`swiftui-specialist-review-orchestration.md`](ios-app-engineering-governance/references/swiftui-specialist-review-orchestration.md)
+for precedence, applicability filters, and upgrade checks.
+
 ## Maintenance Workflow
 
 Treat this repository as the long-term source of truth. If you edit the skill in this repository first, sync it into your local Codex runtime:

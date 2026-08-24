@@ -72,6 +72,9 @@ description: 治理 iOS 应用的架构与数据边界、SwiftUI 生命周期和
 ### 3. SwiftUI 生命周期、交互与性能
 
 - 普通组件职责、状态位置、设计系统和复用边界：读 `references/swiftui-component-governance.md`。
+- 用户明确要求同时使用 SwiftUI Pro，或明确要求由外部 SwiftUI 专项规则提供第二意见：先读
+  `references/swiftui-specialist-review-orchestration.md`。SwiftUI Pro 只提供专项建议，不自动取代本
+  skill 的项目事实、治理不变量、兼容范围或验证要求。
 - `onAppear` / `onDisappear`、Sheet、`fullScreenCover`、前后台、route session、root identity 或会话状态：读 `references/swiftui-presentation-session-lifecycle.md`；涉及异步任务时再读 concurrency reference。
 - `List`、Lazy 容器、`ForEach` 绑定可变数组，或删除/重排后的下标与 Binding 崩溃：读 `references/swiftui-mutable-collection-binding-lifetimes.md`。
 - SwiftUI/UIKit 点击穿透、hit-testing、Responder Chain、键盘和焦点：读 `references/swiftui-uikit-hit-testing-and-focus.md`。

@@ -64,6 +64,25 @@ ios-app-engineering-governance/
 
 `SKILL.md` 保持精简，只负责工作流和 reference 路由。具体治理规则放在 `references/` 中，Codex 按任务需要读取。
 
+## 可选的 SwiftUI Pro 专项评审
+
+用户明确要求外部 SwiftUI 专项规则提供第二意见时，本 skill 可以与
+[SwiftUI Pro](https://github.com/twostraws/SwiftUI-Agent-Skill) 组合使用。本治理 skill 继续负责项目事实、
+业务契约、架构、兼容、持久化、测试和发布风险；SwiftUI Pro 只补充 API、View、状态流、性能和辅助功能建议。
+
+在 Codex 中，应修改已安装 SwiftUI Pro 的运行时配置
+`${CODEX_HOME:-$HOME/.codex}/skills/swiftui-pro/agents/openai.yaml`，将它设为仅显式调用：
+
+```yaml
+policy:
+  allow_implicit_invocation: false
+```
+
+安装或升级后，还要确认 Codex 只注册了一个 `swiftui-pro`，它的 `SKILL.md` 版本与已评估版本一致，
+声明的 reference 是真实可读文件，而不是嵌套的旧版占位入口。当前已评估的上游基线是 SwiftUI Pro
+`1.1.0`。优先级、适用性过滤和升级检查见
+[`swiftui-specialist-review-orchestration.md`](ios-app-engineering-governance/references/swiftui-specialist-review-orchestration.md)。
+
 ## 维护流程
 
 这个仓库是长期 source of truth（权威来源）。
