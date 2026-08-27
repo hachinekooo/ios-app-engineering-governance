@@ -83,6 +83,14 @@ policy:
 `1.1.0`。优先级、适用性过滤和升级检查见
 [`swiftui-specialist-review-orchestration.md`](ios-app-engineering-governance/references/swiftui-specialist-review-orchestration.md)。
 
+## 可选的独立评审治理
+
+发布关键改动、生产事故、跨领域治理，或用户明确要求多 Agent 评审链时，本 skill 可以与
+[`agent-review-governance`](https://github.com/hachinekooo/agent-review-governance) 组合。外部 skill 负责评审者独立性、
+finding 闭环、全新评审者复查和证据裁决；本 iOS skill 继续负责项目事实、业务契约、Apple 平台规则、持久化兼容、
+测试和发布证据。组合边界见
+[`agent-review-governance-orchestration.md`](ios-app-engineering-governance/references/agent-review-governance-orchestration.md)。
+
 ## 维护流程
 
 这个仓库是长期 source of truth（权威来源）。

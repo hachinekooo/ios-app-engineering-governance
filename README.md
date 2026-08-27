@@ -83,6 +83,15 @@ The reviewed upstream baseline is SwiftUI Pro `1.1.0`. See
 [`swiftui-specialist-review-orchestration.md`](ios-app-engineering-governance/references/swiftui-specialist-review-orchestration.md)
 for precedence, applicability filters, and upgrade checks.
 
+## Optional Independent Review Governance
+
+For release-critical changes, production incidents, cross-domain governance, or explicitly requested multi-agent review chains,
+this skill can coordinate with
+[`agent-review-governance`](https://github.com/hachinekooo/agent-review-governance). The external skill owns reviewer
+independence, closure, fresh-review, and arbitration mechanics; this iOS skill remains authoritative for project facts,
+business contracts, Apple platform rules, persistence compatibility, testing, and release evidence. See
+[`agent-review-governance-orchestration.md`](ios-app-engineering-governance/references/agent-review-governance-orchestration.md).
+
 ## Maintenance Workflow
 
 Treat this repository as the long-term source of truth. If you edit the skill in this repository first, sync it into your local Codex runtime:

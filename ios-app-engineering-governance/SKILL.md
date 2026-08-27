@@ -59,6 +59,9 @@ description: 治理 iOS 应用的架构与数据边界、SwiftUI 生命周期和
 - TestFlight、App Store、hotfix 或版本发布前总审查：先读 `references/phase-release-review.md`，再加载实际涉及的专项 reference。
 - 尚未正式上线，需要清除临时兼容或过渡实现：读 `references/prelaunch-clean-implementation.md`。
 - 中大型功能、跨层重构或多步 Agent 接力：读 `references/agent-feature-workflow.md`。
+- 发布关键改动、线上事故修复、跨领域高风险治理，或用户明确要求独立评审、对抗审查、复审或裁决：读
+  `references/agent-review-governance-orchestration.md`，按需组合 `$agent-review-governance`。普通局部改动只做常规
+  自审，不默认启动完整评审链。
 - 创建、移动或整理项目文档：读 `references/agent-documentation-hygiene.md`。
 
 ### 2. 架构、Swift 与持久数据

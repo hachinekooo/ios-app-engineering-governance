@@ -1,6 +1,8 @@
 # Agent 新功能接力流程
 
 用于新功能、中等以上重构、跨层改动、复杂 UI/业务流程。目标是让 Agent 做“填空题”，不是一次性自由发挥。
+本 reference 负责实施阶段的分工与接力；需要独立挑战结论、复审修复或解决评审分歧时，读取
+`agent-review-governance-orchestration.md`。
 
 ## 触发时机
 
