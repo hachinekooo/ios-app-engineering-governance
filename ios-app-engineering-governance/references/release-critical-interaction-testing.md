@@ -105,7 +105,7 @@ overlay、环境变量或诊断 marker 不能影响其他测试的 hit-testing�
 
 - release-critical 交互至少覆盖最低支持 iOS 与最新可用支持 iOS；只在最新系统通过不算完成。
 - 跨版本差异集中到 compatibility adapter，不在每个 View 散写例外。
-- 离散交互关注用户输入到可见反馈的延迟；连续手势关注每帧预算、hitch（卡帧）和主线程占用。
+- 离散操作测输入到可见反馈的延迟。连续手势与转场观察全过程的帧耗时、卡顿和主线程占用，覆盖中途打断与恢复。单张截图或控件存在无法证明动画流畅。
 - 使用 XCTest metrics、signpost、Instruments 定位可量化性能；最终手感必须由目标真机确认。
 - 模拟器基础设施异常、批量 `0.000s` 失败或 clone launch denial 不能直接归类为代码失败；
   应检查 `.xcresult` 并在稳定 destination 上复跑。
